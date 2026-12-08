@@ -1,0 +1,35 @@
+{
+  "en": {
+    "welcome": "Forward me a message and I will check it. English, Hindi and Punjabi work, also in Roman letters.\n\nWhen I need to, I send the claim to Wikipedia and Google to look it up. Send /offline to stop that, and /online to turn it on again. Your messages also pass through Telegram.\n\nI cannot check pictures, voice notes or videos. TruthLens can be wrong. Check the sources.",
+    "offline_on": "Online look-up is off. Nothing you send goes to Wikipedia or Google. Send /online to turn it on again.",
+    "online_on": "Online look-up is on. When needed, I send the claim to Wikipedia and Google. Send /offline to stop that.",
+    "offline_hint": "Online look-up is off. Send /online to look claims up on the internet.",
+    "not_text": "I can only check written text. I cannot check pictures, voice notes, videos or files.",
+    "caption_only": "I checked only the written text. I cannot check the picture or video.",
+    "not_allowed": "This bot is private for now. Your ID is {id}. Ask the owner to add it.",
+    "too_fast": "That is a lot of messages. Please wait a minute and send it again.",
+    "button_expired": "That button is too old. Please send the message again."
+  },
+  "hi": {
+    "welcome": "मुझे कोई संदेश फ़ॉरवर्ड करें, मैं उसकी जाँच करूँगा। अंग्रेज़ी, हिंदी और पंजाबी चलती हैं, रोमन अक्षरों में भी।\n\nज़रूरत पड़ने पर मैं दावे को खोजने के लिए Wikipedia और Google को भेजता हूँ। इसे बंद करने के लिए /offline भेजें, और फिर चालू करने के लिए /online। आपके संदेश Telegram से भी होकर जाते हैं।\n\nमैं तस्वीर, आवाज़ वाले संदेश या वीडियो की जाँच नहीं कर सकता। TruthLens ग़लत हो सकता है। स्रोत देखें।",
+    "offline_on": "ऑनलाइन खोज बंद है। आप जो भेजेंगे वह Wikipedia या Google को नहीं जाएगा। फिर चालू करने के लिए /online भेजें।",
+    "online_on": "ऑनलाइन खोज चालू है। ज़रूरत पड़ने पर मैं दावा Wikipedia और Google को भेजता हूँ। बंद करने के लिए /offline भेजें।",
+    "offline_hint": "ऑनलाइन खोज बंद है। इंटरनेट पर खोजने के लिए /online भेजें।",
+    "not_text": "मैं सिर्फ़ लिखे हुए संदेश की जाँच कर सकता हूँ। तस्वीर, आवाज़ वाले संदेश, वीडियो या फ़ाइल की नहीं।",
+    "caption_only": "मैंने सिर्फ़ लिखे हुए हिस्से की जाँच की है। तस्वीर या वीडियो की जाँच मैं नहीं कर सकता।",
+    "not_allowed": "यह बॉट अभी निजी है। आपकी ID {id} है। मालिक से इसे जोड़ने को कहें।",
+    "too_fast": "बहुत सारे संदेश आ गए। एक मिनट रुककर दोबारा भेजें।",
+    "button_expired": "यह बटन पुराना हो गया है। संदेश दोबारा भेजें।"
+  },
+  "pa": {
+    "welcome": "ਮੈਨੂੰ ਕੋਈ ਸੁਨੇਹਾ ਫਾਰਵਰਡ ਕਰੋ, ਮੈਂ ਉਸ ਦੀ ਜਾਂਚ ਕਰਾਂਗਾ। ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ ਅਤੇ ਪੰਜਾਬੀ ਚੱਲਦੀਆਂ ਹਨ, ਰੋਮਨ ਅੱਖਰਾਂ ਵਿੱਚ ਵੀ।\n\nਲੋੜ ਪੈਣ 'ਤੇ ਮੈਂ ਦਾਅਵੇ ਨੂੰ ਲੱਭਣ ਲਈ Wikipedia ਅਤੇ Google ਨੂੰ ਭੇਜਦਾ ਹਾਂ। ਇਹ ਬੰਦ ਕਰਨ ਲਈ /offline ਭੇਜੋ, ਅਤੇ ਮੁੜ ਚਾਲੂ ਕਰਨ ਲਈ /online। ਤੁਹਾਡੇ ਸੁਨੇਹੇ Telegram ਰਾਹੀਂ ਵੀ ਲੰਘਦੇ ਹਨ।\n\nਮੈਂ ਤਸਵੀਰਾਂ, ਆਵਾਜ਼ ਵਾਲੇ ਸੁਨੇਹੇ ਜਾਂ ਵੀਡੀਓ ਦੀ ਜਾਂਚ ਨਹੀਂ ਕਰ ਸਕਦਾ। TruthLens ਗ਼ਲਤ ਹੋ ਸਕਦਾ ਹੈ। ਸਰੋਤ ਵੇਖੋ।",
+    "offline_on": "ਆਨਲਾਈਨ ਖੋਜ ਬੰਦ ਹੈ। ਤੁਸੀਂ ਜੋ ਭੇਜੋਗੇ ਉਹ Wikipedia ਜਾਂ Google ਨੂੰ ਨਹੀਂ ਜਾਵੇਗਾ। ਮੁੜ ਚਾਲੂ ਕਰਨ ਲਈ /online ਭੇਜੋ।",
+    "online_on": "ਆਨਲਾਈਨ ਖੋਜ ਚਾਲੂ ਹੈ। ਲੋੜ ਪੈਣ 'ਤੇ ਮੈਂ ਦਾਅਵਾ Wikipedia ਅਤੇ Google ਨੂੰ ਭੇਜਦਾ ਹਾਂ। ਬੰਦ ਕਰਨ ਲਈ /offline ਭੇਜੋ।",
+    "offline_hint": "ਆਨਲਾਈਨ ਖੋਜ ਬੰਦ ਹੈ। ਇੰਟਰਨੈੱਟ 'ਤੇ ਲੱਭਣ ਲਈ /online ਭੇਜੋ।",
+    "not_text": "ਮੈਂ ਸਿਰਫ਼ ਲਿਖੇ ਹੋਏ ਸੁਨੇਹੇ ਦੀ ਜਾਂਚ ਕਰ ਸਕਦਾ ਹਾਂ। ਤਸਵੀਰ, ਆਵਾਜ਼ ਵਾਲੇ ਸੁਨੇਹੇ, ਵੀਡੀਓ ਜਾਂ ਫ਼ਾਈਲ ਦੀ ਨਹੀਂ।",
+    "caption_only": "ਮੈਂ ਸਿਰਫ਼ ਲਿਖੇ ਹੋਏ ਹਿੱਸੇ ਦੀ ਜਾਂਚ ਕੀਤੀ ਹੈ। ਤਸਵੀਰ ਜਾਂ ਵੀਡੀਓ ਦੀ ਜਾਂਚ ਮੈਂ ਨਹੀਂ ਕਰ ਸਕਦਾ।",
+    "not_allowed": "ਇਹ ਬੌਟ ਹਾਲੇ ਨਿੱਜੀ ਹੈ। ਤੁਹਾਡੀ ID {id} ਹੈ। ਮਾਲਕ ਨੂੰ ਇਹ ਜੋੜਨ ਲਈ ਕਹੋ।",
+    "too_fast": "ਬਹੁਤ ਸਾਰੇ ਸੁਨੇਹੇ ਆ ਗਏ। ਇੱਕ ਮਿੰਟ ਰੁਕ ਕੇ ਦੁਬਾਰਾ ਭੇਜੋ।",
+    "button_expired": "ਇਹ ਬਟਨ ਪੁਰਾਣਾ ਹੋ ਗਿਆ ਹੈ। ਸੁਨੇਹਾ ਦੁਬਾਰਾ ਭੇਜੋ।"
+  }
+}

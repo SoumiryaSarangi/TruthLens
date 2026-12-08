@@ -1,6 +1,6 @@
 # Connecting TruthLens to a messaging app (WhatsApp, with fallbacks)
 
-**Status: a researched plan, not built.** Nothing in this file is implemented yet. It records how to connect TruthLens to
+**Status (2026-12-08): the Telegram bot (route D) is built; the WhatsApp routes (A and B) are a plan, not built.** This file records how to connect TruthLens to
 WhatsApp through Meta's official WhatsApp Cloud API (**route A, preferred**), and what to switch to if A does not work on the
 day: Twilio's WhatsApp sandbox (**route B**) or a Telegram bot (**route D**). Section 6 walks through each route step by step
 for both ways of hosting it: a **VM** with a public address, or **your own GPU machine plus a tunnel**.
@@ -12,6 +12,42 @@ plan, approval, build order with tests using recorded sample payloads.
 Facts below come from the providers' own documentation, read on 2026-10-13. Where a page did not say something, the text
 says so. These platforms change often; **re-check the linked pages before you rely on a detail**, especially prices, limits
 and the API version.
+
+## Start here: the Telegram bot (built)
+
+Route D is built and uses long polling, so there is no domain, tunnel or webhook to set up. Your machine needs only to be
+on, online, and running the two processes below.
+
+1. In Telegram open **@BotFather**, send `/newbot`, pick a name and a username ending in `bot`. It gives you a **token**.
+2. Add it to the git-ignored `.env` in the repository root (never paste it anywhere else):
+   ```
+   TELEGRAM_BOT_TOKEN=paste-it-here
+   MSG_ALLOWED=
+   ```
+3. Start the app and wait for `live models loaded` (first start can take a few minutes):
+   ```powershell
+   .venv\Scripts\python.exe scripts\serve.py
+   ```
+4. In a second terminal check the setup, then run the bot:
+   ```powershell
+   .venv\Scripts\python.exe scripts\run_bot.py --check
+   .venv\Scripts\python.exe scripts\run_bot.py
+   ```
+5. Open your bot's link and press **Start**. It replies with your **ID**. Put it in `MSG_ALLOWED` (comma separated for
+   several people, or `*` for anyone, for a short demo only), then stop the bot with Ctrl+C and run it again.
+6. Forward a message to it.
+
+**What it does.** It checks the message offline, then looks the claim up online wherever the web page would show "Look this
+up online", and replies in the message's script with the sources. `/offline` stops the look-up for that chat and `/online`
+restores it (the choice is remembered in `data/private/telegram_state.json`). A short fragment gets a "Check it anyway"
+button. Limits: private chats only, text only (a caption is checked, the picture is not), 8 messages a minute and 200 a day
+per chat. Logs hold chat IDs and timings, never message text.
+
+**Without Telegram**, to see what it would reply (the app must be running):
+`.venv\Scripts\python.exe scripts\run_bot.py --try "Kal se WhatsApp ke paise lagenge"`
+
+**If it does not answer:** `--check` says which part is missing. Two copies of the bot running at once give a `409` from
+Telegram: stop one. Messages sent while the bot was off arrive when it starts again.
 
 ## 1. The three routes at a glance
 
@@ -60,7 +96,7 @@ What the bridge does, for any provider:
 5. **Format a plain-text reply**: the verdict in words, one reason, the source link, "TruthLens can be wrong". Words, never
    colour or emoji alone; no exclamation marks; answer in the message's own script. Keep under the provider's length limit
    (Telegram 4096 characters; WhatsApp interactive body 1024).
-6. **Offer the online look-up as a choice**, to keep the project's consent rule: reply first with the offline answer plus a
+6. *(The built Telegram bot differs: look-up is on by default with `/offline` to stop it, see "Start here".)* **Offer the online look-up as a choice**, to keep the project's consent rule: reply first with the offline answer plus a
    "Search online" button (or the keyword `LIVE` where buttons are not available). Only if the reader taps does the bridge
    call `/verify` again with `live_search: true`.
 7. **Say plainly what it cannot do**: images, voice notes and documents are not checked.
@@ -294,7 +330,11 @@ final fallback: it shows the same system without any third party.
 5. Say what it cannot do: images, voice notes, documents, and negated claims it can misread
    ([`MODEL_CARD.md`](MODEL_CARD.md)).
 
-## 9. What building this involves (when you decide to)
+## 9. What building this involves
+
+Built for Telegram: `src/messaging/` (`card.py`, the web card as text; `telegram.py`; `strings.json`), `scripts/run_bot.py`,
+`tests/test_messaging_*.py`. It calls the app directly from the same machine, so it needs no web server of its own. The notes
+below still apply to a WhatsApp adapter.
 
 - A `src/messaging/` package with one adapter per provider (normalise the incoming request, send a reply) and a small
   FastAPI app for the bridge: roughly 300 lines plus tests.

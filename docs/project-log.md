@@ -3321,3 +3321,17 @@ Placement change 2 (2026-10-05, owner): the lists were removed from the empty de
 The "Built for" paragraph became four bullet points (scope.built_for_1..4, replacing scope.built_for; hi/pa machine-drafted, review sheet updated) so both lists read the same.
 
 Motion review (owner ran /review-animations on the motion section, 2026-10-05; verdict Approve with minor fixes, all applied): the reader's own echo snaps (only the reply animates), bubble-in is translate and opacity only, the card only fades (the banner stamp and pencil stroke are the moment), stamp 260 ms with no delay, stroke 400 ms after 100 ms, the proof-sheet marks end sooner, the rail entrance no longer hides the composer, hover gated on (hover: hover) and (pointer: fine), reduced motion fades only the reply. Not applied: a no-animation class on live-upgrade re-renders, because the verdict actually changes there and the stamp is the right cue.
+
+### Telegram bot (2026-12-08, owner: "go forward with the Telegram bot plan ... make this work")
+
+Built route D of `docs/MESSAGING.md`: `src/messaging/{card,telegram}.py`, `strings.json`, `scripts/run_bot.py`. Long polling, so no
+tunnel or webhook; standard library only, so CI tests it. Decisions: (1) **online look-up on by default in chat** (the owner's
+idea of 2026-10-13; the web page keeps per-claim consent), with a welcome that says so before the first look-up and `/offline`
+kept across restarts. It looks up exactly where the page offers the button (offline check first), so verdicts are those the page
+would give after a click; the live rule V2 and every threshold are unchanged, and no number in the report moves. (2) Closed by
+default: only `MSG_ALLOWED` chat IDs are answered; a stranger is told their ID. (3) The reply is the web card in text, kept
+honest by a test that runs `app.js` and the Python port on the same 385 results.
+
+Checked against the real server with the terminal standing in for Telegram (`--try`): stored fact-check, Roman Hindi, Gurmukhi,
+Devanagari, a live FALSE with its quoted sentence, greeting, short fragment, French, `/offline`. 942 tests pass, lint clean.
+**Not yet done:** a run with a real token (the owner creates the bot), and review of the hi/pa bot strings.

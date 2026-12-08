@@ -59,6 +59,7 @@ be traced to the run that produced it.
 | **Fact-check first** | Looks for a published fact-check of the same claim before reasoning over evidence, the way fact-checkers work. |
 | **Honest about uncertainty** | A first-class "hard to say" result, visually distinct (grey, dashed) from "not enough evidence". Confidence is a band, calibrated out of sample. |
 | **Sources on every verdict** | The card links the fact-check or quotes the source sentence; nothing is shown as true or false without one. |
+| **Telegram bot** | Forward a message to the bot and get the same answer and sources in chat ([setup](docs/MESSAGING.md)). |
 | **Optional live look-up** | Per claim, on a button press: Wikipedia and Google Fact Check, judged by two NLI models that must agree. |
 | **"Which words mattered"** | On a live verdict, an on-demand word view, shipped only because it passed a faithfulness rule fixed in advance. |
 | **Responsive proof-desk UI** | One design from a phone to a wide laptop; light and dark; offline (system fonts, no CDN); reduced-motion safe; AA contrast. |
@@ -309,7 +310,7 @@ npm install && npm run build:rail # only when ui-src/ changes (rebuilds app/stat
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Components, data flow and the live check, in one place. |
 | [`docs/API.md`](docs/API.md) | HTTP reference. |
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Deploying it: what to ship, GPU machine or tunnel, service, HTTPS, security checklist. |
-| [`docs/MESSAGING.md`](docs/MESSAGING.md) | Connecting it to WhatsApp (Meta Cloud API), with Twilio and Telegram fallbacks; VM and tunnel cases. A plan, not yet built. |
+| [`docs/MESSAGING.md`](docs/MESSAGING.md) | The Telegram bot (built: setup in five steps) and the plan for WhatsApp (Meta Cloud API or Twilio). |
 | [`docs/OPERATIONS.md`](docs/OPERATIONS.md) | Running, resources, troubleshooting. |
 | [`requirements/README.md`](requirements/README.md) | Which requirements file is for what, and how to regenerate the locks. |
 | [`docs/specs/`](docs/specs/) | PRD, SRS, system design, UI/UX. |

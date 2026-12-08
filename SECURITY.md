@@ -16,6 +16,10 @@ maintained by one person: expect an acknowledgement within a few days, and pleas
 
 ## Scope and threat model
 
+**Telegram bot.** It makes outbound calls only. The bot token controls the bot: keep it in `.env`, rotate it with @BotFather if it
+leaks. It answers only the chat IDs in `MSG_ALLOWED` (`*` opens it to anyone who finds it, and lets strangers use your GPU and
+Google quota). Messages pass through Telegram's servers, and by default the claim is sent to Wikipedia and Google.
+
 TruthLens is built to run **on one machine, for one reader**, bound to `127.0.0.1:8000`. It has **no authentication** and
 no rate limiting, and is not hardened for exposure to an untrusted network. If you put it behind a reverse proxy on a
 network, add authentication, TLS and rate limiting there; the live look-up spends a third-party API quota and the models

@@ -287,6 +287,17 @@ The cut points come from the calibration curve on dev, served in `/version` alon
 | Language | Each card sets `lang="hi"` or `lang="pa"` on its explanation so screen readers use the right voice |
 | Theme | Follows `prefers-color-scheme`; colours defined as CSS custom properties |
 
+## 9a. The Telegram chat reply (added 2026-12-08)
+
+The same card as plain text: title, reason, what to do, the quoted source sentence, sources, the claim checked, disclaimer.
+Same cases and same strings as §5 (a test runs both on the same results). Differences, on purpose:
+
+- The online look-up is **on by default** (owner decision); the welcome says what is sent where before the first look-up,
+  and `/offline` / `/online` switch it per chat. The web page keeps its button and per-claim consent.
+- No "Listen", "Copy a reply", "Details" or word view: the message itself can be forwarded.
+- Words only carry the verdict: no colour, no emoji, no exclamation marks. Hindi and Punjabi bot-only lines are in
+  `src/messaging/strings.json` (not yet reviewed, `docs/i18n-review.md`).
+
 ## 10. Out of scope for this release
 
 User accounts, history, sharing a result, uploading images or screenshots, browser extensions, real messaging integration.

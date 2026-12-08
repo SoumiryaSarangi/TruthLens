@@ -112,3 +112,9 @@ node scripts/make_icons.js   # only if favicon.svg changes; then build favicon.i
 There is no database. State is: the git repository, `results/` (every measurement), the git-ignored data and index
 directories (rebuildable with `make data`, except access-restricted MultiClaim and the owner's private claim files, which
 must be backed up separately), and the live fetch cache (disposable).
+
+## The Telegram bot
+
+A second process beside the server: `scripts/run_bot.py` (setup and troubleshooting in [`MESSAGING.md`](MESSAGING.md)). Settings
+`TELEGRAM_BOT_TOKEN`, `MSG_ALLOWED`, `TRUTHLENS_URL` come from the environment or `.env`. It loads no models and listens on no port.
+Its only state is `data/private/telegram_state.json` (chat IDs that chose `/offline` or have seen the welcome).
