@@ -3,7 +3,7 @@
 import pytest
 
 from messaging import card
-from messaging.telegram import PER_MINUTE, ApiError, Bot, State, Telegram, parse_allowed
+from messaging.telegram import PER_MINUTE, ApiError, Bot, Telegram, parse_allowed
 
 CHAT = 42
 
@@ -50,13 +50,10 @@ class FakeApp:
         return {"input": self.inp, "results": [dict(chosen)], "unchecked_claims": []}
 
 
-def make(app=None, *, allowed=None, state=None, greeted=True, clock=None):
+def make(app=None, *, allowed=None, clock=None):
     tg, app = FakeTelegram(), app or FakeApp()
-    state = state or State()
-    if greeted:
-        state.greeted.add(CHAT)
     kw = {"clock": clock} if clock else {}
-    return Bot(tg, app, allowed=allowed, state=state, log=lambda _l: None, **kw), tg, app
+    return Bot(tg, app, allowed=allowed, log=lambda _l: None, **kw), tg, app
 
 
 def message(text=None, *, chat=CHAT, kind="private", lang="en", **extra):
@@ -77,29 +74,12 @@ def test_a_forward_is_checked_offline_then_looked_up():
     assert tg.sent()[0]["reply_parameters"]["message_id"] == 7
 
 
-def test_offline_stops_the_look_up_and_online_restores_it():
+@pytest.mark.parametrize("command", ["/start", "/help"])
+def test_start_and_help_send_the_welcome_and_check_nothing(command):
     bot, tg, app = make()
-    bot.handle(message("/offline"))
-    bot.handle(message("Garlic cures dengue"))
-    assert [live for _t, live, _f in app.calls] == [False]
-    assert card.text("en", "bot.offline_hint") in tg.sent()[-1]["text"]
-    bot.handle(message("/online"))
-    bot.handle(message("Garlic cures dengue"))
-    assert app.calls[-1][1] is True
-
-
-def test_offline_choice_survives_a_restart(tmp_path):
-    path = tmp_path / "state.json"
-    bot, _tg, _app = make(state=State(path))
-    bot.handle(message("/offline"))
-    assert CHAT in State(path).offline
-
-
-def test_first_message_gets_the_notice_before_any_answer():
-    bot, tg, _app = make(greeted=False)
-    bot.handle(message("Garlic cures dengue"))
-    assert tg.sent()[0]["text"] == card.text("en", "bot.welcome")
-    assert len(tg.sent()) == 2
+    bot.handle(message(command))
+    assert [p["text"] for p in tg.sent()] == [card.text("en", "bot.welcome")]
+    assert app.calls == []
 
 
 def test_a_matched_fact_check_never_goes_online():
@@ -229,7 +209,7 @@ def test_one_bad_update_does_not_stop_the_loop():
             return self.batches.pop(0)
 
     tg = Scripted()
-    bot = Bot(tg, FakeApp(), allowed=None, state=State(), log=lambda _l: None)
+    bot = Bot(tg, FakeApp(), allowed=None, log=lambda _l: None)
     bot.handle = lambda u, real=bot.handle: (_ for _ in ()).throw(KeyError()) if u["update_id"] == 5 else real(u)
     with pytest.raises(Stop):
         bot.run()

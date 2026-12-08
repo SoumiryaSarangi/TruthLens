@@ -19,10 +19,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from messaging.telegram import ApiError, App, Bot, State, Telegram, parse_allowed  # noqa: E402
+from messaging.telegram import ApiError, App, Bot, Telegram, parse_allowed  # noqa: E402
 
 SETTINGS = ("TELEGRAM_BOT_TOKEN", "MSG_ALLOWED", "TRUTHLENS_URL")
-STATE = ROOT / "data" / "private" / "telegram_state.json"
 
 
 def settings(dotenv: Path = ROOT / ".env") -> dict[str, str]:
@@ -52,7 +51,6 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--try", dest="try_text", metavar="TEXT", action="append")
-    ap.add_argument("--offline", action="store_true", help="with --try: as a reader who sent /offline")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = settings()
@@ -65,11 +63,7 @@ def main() -> int:
         return 1
 
     if args.try_text:
-        state = State()
-        state.greeted.add(1)
-        if args.offline:
-            state.offline.add(1)
-        bot = Bot(Console(), app, allowed=None, state=state, log=log)
+        bot = Bot(Console(), app, allowed=None, log=log)
         for i, text in enumerate(args.try_text):
             print(f"\n=== sent: {text}")
             bot.handle({"message": {"message_id": i, "chat": {"id": 1, "type": "private"}, "text": text}})
@@ -101,7 +95,7 @@ def main() -> int:
 
     log(f"open https://t.me/{me['username']} and press Start. Ctrl+C stops the bot.")
     try:
-        Bot(api, app, allowed=allowed, state=State(STATE), log=log).run()
+        Bot(api, app, allowed=allowed, log=log).run()
     except KeyboardInterrupt:
         log("stopped")
         return 0

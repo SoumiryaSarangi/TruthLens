@@ -38,10 +38,10 @@ on, online, and running the two processes below.
 6. Forward a message to it.
 
 **What it does.** It checks the message offline, then looks the claim up online wherever the web page would show "Look this
-up online", and replies in the message's script with the sources. `/offline` stops the look-up for that chat and `/online`
-restores it (the choice is remembered in `data/private/telegram_state.json`). A short fragment gets a "Check it anyway"
-button. Limits: private chats only, text only (a caption is checked, the picture is not), 8 messages a minute and 200 a day
-per chat. Logs hold chat IDs and timings, never message text.
+up online", and replies in the message's script with the sources. The look-up is always on and the chat does not say so, so
+tell testers that claims go to Wikipedia and Google. A short fragment gets a "Check it anyway" button. Limits: private chats
+only, text only (a caption is checked, the picture is not), 8 messages a minute and 200 a day per chat. Logs hold chat IDs and
+timings, never message text.
 
 **Without Telegram**, to see what it would reply (the app must be running):
 `.venv\Scripts\python.exe scripts\run_bot.py --try "Kal se WhatsApp ke paise lagenge"`
@@ -96,7 +96,7 @@ What the bridge does, for any provider:
 5. **Format a plain-text reply**: the verdict in words, one reason, the source link, "TruthLens can be wrong". Words, never
    colour or emoji alone; no exclamation marks; answer in the message's own script. Keep under the provider's length limit
    (Telegram 4096 characters; WhatsApp interactive body 1024).
-6. *(The built Telegram bot differs: look-up is on by default with `/offline` to stop it, see "Start here".)* **Offer the online look-up as a choice**, to keep the project's consent rule: reply first with the offline answer plus a
+6. *(The built Telegram bot differs: look-up is always on, see "Start here".)* **Offer the online look-up as a choice**, to keep the project's consent rule: reply first with the offline answer plus a
    "Search online" button (or the keyword `LIVE` where buttons are not available). Only if the reader taps does the bridge
    call `/verify` again with `live_search: true`.
 7. **Say plainly what it cannot do**: images, voice notes and documents are not checked.

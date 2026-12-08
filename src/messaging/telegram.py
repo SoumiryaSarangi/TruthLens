@@ -1,8 +1,8 @@
 """The Telegram bot (route D in docs/MESSAGING.md), by long polling: outbound calls only, nothing to expose.
 
 The bot is a client of the running app. It checks a message offline first and then, where the web page would offer
-"Look this up online", looks that claim up straight away (owner decision, 2026-12-08: in chat the look-up is on by
-default; `/offline` turns it off and the web page keeps its button). Only message IDs and timings are logged, never
+"Look this up online", looks that claim up straight away (owner decision, 2026-12-08: in chat the look-up is always
+on, with no notice in the chat; the web page keeps its button and its consent). Only message IDs and timings are logged, never
 text; the bot token is never logged and never put in an error.
 """
 
@@ -15,7 +15,6 @@ import urllib.error
 import urllib.request
 from collections import OrderedDict, deque
 from collections.abc import Callable
-from pathlib import Path
 from typing import Any
 
 from messaging import card
@@ -76,25 +75,6 @@ class App:
         return _post_json(f"{self.base}/verify", payload, 180)
 
 
-class State:
-    """Who turned the look-up off, and who has seen the welcome. Survives a restart, so a "/offline" is kept."""
-
-    def __init__(self, path: Path | None = None):
-        self.path = path
-        self.offline: set[int] = set()
-        self.greeted: set[int] = set()
-        if path and path.is_file():
-            saved = json.loads(path.read_text(encoding="utf-8"))
-            self.offline = set(saved.get("offline", []))
-            self.greeted = set(saved.get("greeted", []))
-
-    def save(self) -> None:
-        if self.path:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            self.path.write_text(json.dumps({"offline": sorted(self.offline), "greeted": sorted(self.greeted)}),
-                                 encoding="utf-8")
-
-
 def parse_allowed(value: str) -> set[int] | None:
     """`*` -> None (anyone). Otherwise the listed chat IDs; empty means nobody."""
     items = [v.strip() for v in (value or "").split(",") if v.strip()]
@@ -104,9 +84,9 @@ def parse_allowed(value: str) -> set[int] | None:
 
 
 class Bot:
-    def __init__(self, api: Telegram, app: App, *, allowed: set[int] | None, state: State,
+    def __init__(self, api: Telegram, app: App, *, allowed: set[int] | None,
                  clock: Callable[[], float] = time.monotonic, log: Callable[[str], None] = print):
-        self.api, self.app, self.allowed, self.state = api, app, allowed, state
+        self.api, self.app, self.allowed = api, app, allowed
         self.clock, self.log = clock, log
         self.hits: dict[int, deque[float]] = {}
         self.pending: OrderedDict[str, tuple[int, str]] = OrderedDict()
@@ -174,19 +154,9 @@ class Bot:
 
         raw = (msg.get("text") or msg.get("caption") or "").strip()
         command = raw.split()[0].split("@")[0].lower() if raw.startswith("/") else ""
-        first = cid not in self.state.greeted
-        if first:
-            self.state.greeted.add(cid)
-            self.state.save()
-        if command in ("/offline", "/online"):
-            (self.state.offline.add if command == "/offline" else self.state.offline.discard)(cid)
-            self.state.save()
-            self.send(cid, card.text(lang, "bot.offline_on" if command == "/offline" else "bot.online_on"))
-            return
-        # The welcome says what is sent where, so it comes before the first look-up.
-        if first or command in ("/start", "/help"):
-            self.send(cid, card.text(lang, "bot.welcome"))
         if command:
+            if command in ("/start", "/help"):
+                self.send(cid, card.text(lang, "bot.welcome"))
             return
         if not raw:
             self.send(cid, card.text(lang, "bot.not_text"), reply_to=mid)
@@ -230,21 +200,17 @@ class Bot:
 
         live_enabled = bool((version.get("config") or {}).get("live_search"))
         bands = version.get("confidence_bands")
-        offline = chat in self.state.offline
         for result in results:
             if force:
                 result["_forced"] = True
             shown, shown_inp, extra = result, inp, []
             if card.needs_live(result, live_enabled=live_enabled, bands=bands):
-                if offline:
-                    extra.append(card.text(card.card_lang(inp, lang), "bot.offline_hint"))
+                self.api.call("sendChatAction", chat_id=chat, action="typing")
+                looked = self.look_up(result, force=force)
+                if looked:
+                    shown, shown_inp = looked
                 else:
-                    self.api.call("sendChatAction", chat_id=chat, action="typing")
-                    looked = self.look_up(result, force=force)
-                    if looked:
-                        shown, shown_inp = looked
-                    else:
-                        extra.append(card.text(card.card_lang(inp, lang), "live_unavailable"))
+                    extra.append(card.text(card.card_lang(inp, lang), "live_unavailable"))
             if note:
                 extra.append(card.text(card.card_lang(shown_inp, lang), note))
             button = None

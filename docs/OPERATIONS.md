@@ -116,5 +116,4 @@ must be backed up separately), and the live fetch cache (disposable).
 ## The Telegram bot
 
 A second process beside the server: `scripts/run_bot.py` (setup and troubleshooting in [`MESSAGING.md`](MESSAGING.md)). Settings
-`TELEGRAM_BOT_TOKEN`, `MSG_ALLOWED`, `TRUTHLENS_URL` come from the environment or `.env`. It loads no models and listens on no port.
-Its only state is `data/private/telegram_state.json` (chat IDs that chose `/offline` or have seen the welcome).
+`TELEGRAM_BOT_TOKEN`, `MSG_ALLOWED`, `TRUTHLENS_URL` come from the environment or `.env`. It loads no models and listens on no port. It keeps no state on disk.

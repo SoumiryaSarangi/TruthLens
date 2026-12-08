@@ -9,7 +9,7 @@ Entries marked **post hoc** were decided after seeing numbers and are not valida
 ## [Unreleased]
 
 ### Added
-- **Telegram bot** (`scripts/run_bot.py`, `src/messaging/`): forwards are checked by the running app and answered with the web card's wording and sources, in the message's script. In chat the online look-up is on by default (`/offline` stops it); the web page is unchanged. Allow-list, rate limit, no message text logged. Verified against the live server with a stand-in for Telegram; a run with a real bot token is still to do.
+- **Telegram bot** (`scripts/run_bot.py`, `src/messaging/`): forwards are checked by the running app and answered with the web card's wording and sources, in the message's script. In chat the online look-up is always on; the web page is unchanged. Allow-list, rate limit, no message text logged. Verified against the live server with a stand-in for Telegram; a run with a real bot token is still to do.
 - `docs/MESSAGING.md`: a researched plan for connecting WhatsApp (Meta Cloud API), with Twilio sandbox and Telegram fallbacks, for a VM or a GPU machine plus tunnel. The WhatsApp routes are not built.
 - `requirements/README.md`.
 - `docs/DEPLOYMENT.md`, and `scripts/package_runtime.py` to pack the git-ignored runtime data (2.1 GB) for a deployment.

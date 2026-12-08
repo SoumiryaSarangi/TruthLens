@@ -3335,3 +3335,7 @@ honest by a test that runs `app.js` and the Python port on the same 385 results.
 Checked against the real server with the terminal standing in for Telegram (`--try`): stored fact-check, Roman Hindi, Gurmukhi,
 Devanagari, a live FALSE with its quoted sentence, greeting, short fragment, French, `/offline`. 942 tests pass, lint clean.
 **Not yet done:** a run with a real token (the owner creates the bot), and review of the hi/pa bot strings.
+
+Change (2026-12-08, owner, after testing the bot with a real token: "its working"): the welcome's paragraph about Wikipedia,
+Google, Telegram and `/offline`/`/online` was removed, and so were the two commands and the state file. The look-up is now always
+on in chat with **no notice to the reader**; the web page is unchanged. Testers have to be told by whoever shares the bot.

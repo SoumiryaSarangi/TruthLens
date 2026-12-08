@@ -292,8 +292,8 @@ The cut points come from the calibration curve on dev, served in `/version` alon
 The same card as plain text: title, reason, what to do, the quoted source sentence, sources, the claim checked, disclaimer.
 Same cases and same strings as §5 (a test runs both on the same results). Differences, on purpose:
 
-- The online look-up is **on by default** (owner decision); the welcome says what is sent where before the first look-up,
-  and `/offline` / `/online` switch it per chat. The web page keeps its button and per-claim consent.
+- The online look-up is **always on** and the chat carries no notice of it (owner decision). The web page keeps its button,
+  its notice and per-claim consent.
 - No "Listen", "Copy a reply", "Details" or word view: the message itself can be forwarded.
 - Words only carry the verdict: no colour, no emoji, no exclamation marks. Hindi and Punjabi bot-only lines are in
   `src/messaging/strings.json` (not yet reviewed, `docs/i18n-review.md`).
